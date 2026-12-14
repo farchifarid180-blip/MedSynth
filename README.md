@@ -30,3 +30,9 @@ Dépôt officiel : https://zenodo.org/records/6496656 — licence des données P
 ## Aperçus de l’exécution
 
 Les grilles suivantes sont extraites sans modification des sorties du notebook remis par l’équipe ; elles ne remplacent pas les archives complètes : [réels réduits](Apercu_Originaux.png), [générateur B](Apercu_B_Conditionnel.png), [générateur C, guidance 2](Apercu_C_CFG2.png).
+
+## Téléchargement du dataset original
+
+[**Télécharger pathmnist.npz (205,6 Mo)**](https://github.com/farchifarid180-blip/MedSynth/releases/download/v1.0-data/pathmnist.npz) — archive officielle complète, empreinte MD5 vérifiée. [Voir la release](https://github.com/farchifarid180-blip/MedSynth/releases/tag/v1.0-data).
+
+Les grilles du dataset généré sont présentes ; l’archive complète des pools B/C devra être ajoutée dès réception des fichiers NPZ de l’exécution.
