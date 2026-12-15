@@ -1,0 +1,103 @@
+{
+  "dataset": "PathMNIST",
+  "resolution": [
+    28,
+    28,
+    3
+  ],
+  "official_splits": {
+    "train": "PathMNIST train",
+    "validation": "PathMNIST val",
+    "test": "PathMNIST test externe"
+  },
+  "train_reduction": {
+    "classes": [
+      3,
+      5,
+      8
+    ],
+    "fraction": 0.05,
+    "seed": 42
+  },
+  "generators": {
+    "B": "conditionnel par classe",
+    "C": "CFG + pondération classes rares"
+  },
+  "training": {
+    "from_scratch": true,
+    "steps": 15000,
+    "batch_size": 128,
+    "noise_steps": 1000,
+    "beta_schedule": "cosinus"
+  },
+  "sampling": {
+    "method": "DDIM",
+    "steps": 50,
+    "guidance_C": 2.0
+  },
+  "quality_filter": {
+    "confidence_percentile_validation": 10,
+    "nearest_neighbor_percentile_validation_train": 1,
+    "tau_conf_by_class": [
+      0.9999693632125854,
+      0.9996809363365173,
+      0.9675606489181519,
+      0.9825625419616699,
+      0.9919919967651367,
+      0.09399227797985077,
+      0.9968247413635254,
+      0.9752510786056519,
+      0.0967356413602829
+    ],
+    "tau_nn": 0.0065333046950399876,
+    "feature_space": "embeddings L2-normalisés du classifieur F"
+  },
+  "class_names": {
+    "3": "lymphocytes",
+    "5": "smooth muscle",
+    "8": "colorectal adenocarcinoma epithelium"
+  },
+  "note": "Images expérimentales synthétiques ; non destinées au diagnostic.",
+  "counts": {
+    "B": {
+      "3": {
+        "generated": 2496,
+        "accepted": 1521,
+        "real_train_count": 520,
+        "accepted_pool": 1521
+      },
+      "5": {
+        "generated": 2924,
+        "accepted": 1336,
+        "real_train_count": 609,
+        "accepted_pool": 1336
+      },
+      "8": {
+        "generated": 3092,
+        "accepted": 2471,
+        "real_train_count": 644,
+        "accepted_pool": 2471
+      }
+    },
+    "C": {
+      "3": {
+        "generated": 2496,
+        "accepted": 2413,
+        "real_train_count": 520,
+        "accepted_pool": 2413
+      },
+      "5": {
+        "generated": 2924,
+        "accepted": 2801,
+        "real_train_count": 609,
+        "accepted_pool": 2801
+      },
+      "8": {
+        "generated": 3092,
+        "accepted": 2987,
+        "real_train_count": 644,
+        "accepted_pool": 2987
+      }
+    }
+  }
+}
